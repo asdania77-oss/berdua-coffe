@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Contoh tampilan website Berdua Coffe, kedai kopi di Lombok. Menu kopi, matcha, camilan, dan reservasi meja via WhatsApp.">
+<title>Berdua Coffe — Contoh Tampilan | Kedai Kopi Lombok</title>
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root{
+    --cokelat-900:#241407;
+    --cokelat-800:#33200f;
+    --cokelat-700:#4a2e18;
+    --cokelat-600:#6f4e37;
+    --cokelat-500:#8a6242;
+    --karamel:#c89b6d;
+    --karamel-terang:#e6c391;
+    --krem:#f7efe1;
+    --krem-2:#fffaf0;
+    --krem-3:#efe0c9;
+    --teks:#3a2614;
+    --teks-lembut:#7a5f47;
+    --garis:rgba(111,78,55,.18);
+    --hijau-wa:#1faa55;
+    --merah:#b3261e;
+    --radius:20px;
+    --bayang:0 18px 40px rgba(58,35,16,.16);
+    --bayang-lembut:0 10px 28px rgba(58,35,16,.10);
+    --font-judul:Georgia,"Times New Roman",serif;
+    --font-isi:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--font-isi);
+    color:var(--teks);
+    background:
+      radial-gradient(900px 500px at 110% -5%,rgba(200,155,109,.28),transparent 60%),
+      radial-gradient(700px 460px at -10% 30%,rgba(200,155,109,.18),transparent 60%),
+      linear-gradient(180deg,var(--krem-2),var(--krem) 42%,#f3e7d2);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  img,svg{display:block;max-width:100%}
+  a{color:inherit}
+  ::selection{background:var(--karamel);color:#fff}
+
+  /* ---------- Progres scroll ---------- */
+  .progres-scroll{
+    position:fixed;inset:0 auto auto 0;height:3px;width:100%;z-index:120;
+    background:linear-gradient(90deg,var(--cokelat-600),var(--karamel),var(--karamel-terang));
+    transform-origin:0 50%;transform:scaleX(0);
+  }
+
+  /* ---------- Navbar ---------- */
+  .navbar{
+    position:fixed;inset:0 0 auto 0;z-index:110;
+    background:rgba(255,250,240,.86);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--garis);
+  }
+  .navbar-dalam{
+    max-width:1140px;margin:0 auto;padding:18px 20px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    transition:padding .35s ease;
+  }
+  .navbar.menyusut .navbar-dalam{padding-top:9px;padding-bottom:9px}
+  .logo{display:flex;align-items:center;gap:11px;text-decoration:none;min-width:0}
+  .logo-ikon{
+    width:42px;height:42px;flex:0 0 auto;border-radius:13px;
+    background:linear-gradient(145deg,var(--cokelat-700),var(--cokelat-500));
+    display:grid;place-items:center;box-shadow:var(--bayang-lembut);
+    transition:transform .35s ease;
+  }
+  .navbar.menyusut .logo-ikon{transform:scale(.86)}
+  .logo-teks{line-height:1.15}
+  .logo-teks strong{font-family:var(--font-judul);font-size:1.14rem;letter-spacing:.2px;color:var(--cokelat-800);white-space:nowrap}
+  .logo-teks small{display:block;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--cokelat-500);font-weight:700}
+  .menu-nav{display:flex;align-items:center;gap:4px}
+  .menu-nav a{
+    text-decoration:none;font-size:.9rem;font-weight:600;color:var(--cokelat-700);
+    padding:7px 12px;border-radius:999px;position:relative;
+    transition:transform .25s ease,opacity .25s ease;
+  }
+  .menu-nav a::after{
+    content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;border-radius:2px;
+    background:var(--karamel);transform:scaleX(0);transform-origin:0 50%;
+    transition:transform .3s ease;
+  }
+  .menu-nav a:hover{transform:translateY(-1px)}
+  .menu-nav a:hover::after,.menu-nav a.aktif::after{transform:scaleX(1)}
+  .tombol-nav{display:none}
+
+  /* ---------- Tombol kecil proporsional ---------- */
+  .tombol{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font-family:var(--font-isi);font-size:.9rem;font-weight:700;line-height:1;
+    padding:11px 18px;border-radius:999px;border:1px solid transparent;
+    text-decoration:none;cursor:pointer;white-space:nowrap;
+    transition:transform .25s cubic-bezier(.34,1.56,.64,1),opacity .25s ease;
+  }
+  .tombol:hover{transform:translateY(-2px) scale(1.03)}
+  .tombol:active{transform:translateY(0) scale(.96)}
+  .tombol:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+    outline:3px solid rgba(200,155,109,.55);outline-offset:2px;
+  }
+  .tombol-utama{background:linear-gradient(135deg,var(--cokelat-700),var(--cokelat-500));color:#fff7ea;box-shadow:0 10px 22px rgba(74,46,24,.28)}
+  .tombol-garis{background:rgba(255,250,240,.7);color:var(--cokelat-700);border-color:rgba(111,78,55,.35)}
+  .tombol-wa{background:linear-gradient(135deg,#25c05e,var(--hijau-wa));color:#fff;box-shadow:0 10px 22px rgba(31,170,85,.30)}
+
+  /* ---------- Animasi muncul saat scroll ---------- */
+  .js .reveal{opacity:0;transform:translateY(34px) scale(.97);transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1);transition-delay:var(--tunda,0s);will-change:opacity,transform}
+  .js .reveal.dari-kiri{transform:translateX(-44px) scale(.97)}
+  .js .reveal.dari-kanan{transform:translateX(44px) scale(.97)}
+  .js .reveal.membesar{transform:translateY(20px) scale(.9)}
+  .js .reveal.tampil{opacity:1;transform:translate(0,0) scale(1)}
+  /* Masuk lagi dari atas (scroll ke atas): mulai dari atas */
+  .js .reveal.dari-atas{transform:translateY(-34px) scale(.97)}
+  .js .reveal.membesar.dari-atas{transform:translateY(-20px) scale(.9)}
+  .js .reveal.tampil.dari-atas{transform:translate(0,0) scale(1)}
+  /* Reset di luar layar tanpa transisi, siap beranimasi lagi */
+  .js .reveal.resetting{transition:none!important}
+  /* Sesudah masuk: hover kartu tanpa jeda stagger */
+  .js .reveal.tampil.selesai{transition:opacity .35s ease,transform .35s cubic-bezier(.22,1,.36,1);transition-delay:0s}
+
+  /* ---------- Layout umum ---------- */
+  .wadah{max-width:1140px;margin:0 auto;padding:0 20px}
+  section{padding:88px 0;scroll-margin-top:76px;position:relative}
+  .label-bagian{
+    display:inline-flex;align-items:center;gap:9px;font-size:.72rem;font-weight:800;
+    letter-spacing:.24em;text-transform:uppercase;color:var(--cokelat-500);
+  }
+  .label-bagian::before{content:"";width:30px;height:2px;border-radius:2px;background:var(--karamel)}
+  h1,h2,h3{font-family:var(--font-judul);color:var(--cokelat-800);line-height:1.15;font-weight:700}
+  h2{font-size:clamp(1.9rem,5vw,2.7rem);margin:12px 0 12px}
+  h2 em,h1 em{font-style:italic;color:var(--cokelat-500)}
+  .pengantar{color:var(--teks-lembut);max-width:620px;font-size:1.02rem}
+  .kepala-bagian{margin-bottom:42px}
+  .kepala-bagian.tengah{text-align:center}
+  .kepala-bagian.tengah .pengantar{margin:0 auto}
+  .kepala-bagian.tengah .label-bagian::after{content:"";width:30px;height:2px;border-radius:2px;background:var(--karamel)}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:158px 0 74px;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:auto -140px -220px auto;width:520px;height:520px;border-radius:50%;
+    background:radial-gradient(circle,rgba(200,155,109,.35),transparent 65%);pointer-events:none;
+  }
+  .hero-kisi{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center;position:relative}
+  .lencana-contoh{
+    display:inline-flex;align-items:center;gap:8px;font-size:.76rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--cokelat-700);background:rgba(230,195,145,.4);border:1px dashed rgba(111,78,55,.5);
+    padding:7px 14px;border-radius:999px;
+  }
+  .lencana-contoh .titik{width:8px;height:8px;border-radius:50%;background:var(--karamel);animation:denyut 1.8s ease-in-out infinite}
+  @keyframes denyut{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.55);opacity:.55}}
+  .hero h1{font-size:clamp(2.7rem,8vw,4.6rem);margin:20px 0 16px;letter-spacing:-.5px}
+  .hero .tagline{font-size:1.1rem;color:var(--teks-lembut);max-width:520px}
+  .hero-aksi{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .hero-catatan{margin-top:20px;font-size:.86rem;color:var(--teks-lembut);display:flex;align-items:center;gap:8px}
+  .hero-catatan svg{flex:0 0 auto}
+
+  .hero-visual{position:relative}
+  .hero-kartu{
+    position:relative;border-radius:34px;overflow:hidden;box-shadow:var(--bayang);
+    background:
+      radial-gradient(420px 300px at 80% 0%,rgba(230,195,145,.75),transparent 60%),
+      linear-gradient(160deg,#5a3a20,#33200f 68%,#241407);
+    aspect-ratio:4/4.4;display:grid;place-items:center;padding:34px;
+  }
+  .hero-kartu::after{
+    content:"";position:absolute;inset:14px;border:1px solid rgba(230,195,145,.35);border-radius:24px;pointer-events:none;
+  }
+  .hero-cangkir{width:min(78%,330px);will-change:transform}
+  .uap{transform-origin:center;animation:uapNaik 3.2s ease-in-out infinite}
+  .uap.u2{animation-delay:.7s}.uap.u3{animation-delay:1.4s}
+  @keyframes uapNaik{0%,100%{transform:translateY(4px);opacity:.35}50%{transform:translateY(-7px);opacity:.95}}
+  .hero-lencana-melayang{
+    position:absolute;z-index:2;background:rgba(255,250,240,.95);border:1px solid var(--garis);
+    border-radius:16px;padding:11px 15px;box-shadow:var(--bayang-lembut);
+    font-size:.84rem;font-weight:700;color:var(--cokelat-700);line-height:1.3;
+    animation:melayang 4.6s ease-in-out infinite;
+  }
+  .hero-lencana-melayang small{display:block;font-weight:500;color:var(--teks-lembut);font-size:.76rem}
+  .lencana-a{top:26px;left:-14px}
+  .lencana-b{bottom:30px;right:-10px;animation-delay:1.6s}
+  @keyframes melayang{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  .biji{position:absolute;opacity:.5;animation:melayang 5.5s ease-in-out infinite;pointer-events:none}
+
+  /* ---------- Strip berjalan ---------- */
+  .strip{
+    background:linear-gradient(90deg,var(--cokelat-800),var(--cokelat-600),var(--cokelat-800));
+    color:#f3e2c6;overflow:hidden;padding:13px 0;transform:rotate(-.6deg) scale(1.02);
+  }
+  .strip-rel{display:flex;width:max-content;animation:jalan 26s linear infinite}
+  .strip-rel span{
+    font-family:var(--font-judul);font-style:italic;font-size:1rem;letter-spacing:.06em;
+    padding:0 22px;white-space:nowrap;display:flex;align-items:center;gap:44px;
+  }
+  @keyframes jalan{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ---------- Keunggulan ---------- */
+  .kisi-unggulan{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .kartu-unggulan{
+    background:rgba(255,250,240,.82);border:1px solid var(--garis);border-radius:var(--radius);
+    padding:28px 24px;box-shadow:var(--bayang-lembut);
+    transition:transform .4s cubic-bezier(.22,1,.36,1),opacity .8s ease;
+  }
+  .kartu-unggulan:hover{transform:translateY(-8px) scale(1.02)}
+  .ikon-bulat{
+    width:52px;height:52px;border-radius:16px;display:grid;place-items:center;margin-bottom:16px;
+    background:linear-gradient(145deg,var(--krem-3),#e2cba4);color:var(--cokelat-700);
+    transition:transform .4s cubic-bezier(.34,1.56,.64,1);
+  }
+  .kartu-unggulan:hover .ikon-bulat,.kartu-menu:hover .ikon-bulat{transform:rotate(-7deg) scale(1.12)}
+  .kartu-unggulan h3{font-size:1.18rem;margin-bottom:7px}
+  .kartu-unggulan p{color:var(--teks-lembut);font-size:.94rem}
+
+  /* ---------- Menu ---------- */
+  .bagian-menu{background:linear-gradient(180deg,transparent,rgba(239,224,201,.55) 18%,rgba(239,224,201,.55) 82%,transparent)}
+  .kisi-menu{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .kartu-menu{
+    background:var(--krem-2);border:1px solid var(--garis);border-radius:24px;overflow:hidden;
+    box-shadow:var(--bayang-lembut);
+    transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .8s ease;
+  }
+  .kartu-menu:hover{transform:translateY(-10px) scale(1.025)}
+  .menu-visual{height:158px;display:grid;place-items:center;position:relative;overflow:hidden}
+  .menu-visual::after{content:"";position:absolute;inset:auto -30px -64px auto;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.22)}
+  .menu-visual svg{width:104px;height:104px;position:relative;z-index:1;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+  .kartu-menu:hover .menu-visual svg{transform:translateY(-6px) rotate(-4deg) scale(1.1)}
+  .visual-kopi-susu{background:linear-gradient(150deg,#a9744f,#6f4e37)}
+  .visual-espresso{background:linear-gradient(150deg,#4a2e18,#241407)}
+  .visual-americano{background:linear-gradient(150deg,#7c5233,#3c2512)}
+  .visual-matcha{background:linear-gradient(150deg,#7d9b5a,#48632f)}
+  .visual-camilan{background:linear-gradient(150deg,#d9a05b,#a96f35)}
+  .visual-paket{background:linear-gradient(150deg,#c89b6d,#8a6242)}
+  .menu-isi{padding:22px 22px 24px}
+  .menu-isi h3{font-size:1.24rem;margin-bottom:6px}
+  .menu-isi p{color:var(--teks-lembut);font-size:.93rem}
+  .menu-label{
+    display:inline-block;margin-top:14px;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--cokelat-600);background:var(--krem-3);padding:5px 11px;border-radius:999px;
+  }
+  .catatan-menu{
+    margin-top:28px;text-align:center;color:var(--teks-lembut);font-size:.92rem;
+    border:1px dashed rgba(111,78,55,.4);border-radius:16px;padding:16px 20px;background:rgba(255,250,240,.6);
+  }
+
+  /* ---------- Pesan / Reservasi ---------- */
+  .kisi-pesan{display:grid;grid-template-columns:.92fr 1.08fr;gap:48px;align-items:start}
+  .daftar-langkah{list-style:none;margin-top:28px;display:grid;gap:18px}
+  .daftar-langkah li{display:flex;gap:15px;align-items:flex-start}
+  .nomor-langkah{
+    flex:0 0 auto;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+    background:linear-gradient(145deg,var(--cokelat-700),var(--cokelat-500));color:#fff7ea;
+    font-weight:800;font-size:.92rem;box-shadow:var(--bayang-lembut);
+  }
+  .daftar-langkah strong{color:var(--cokelat-800)}
+  .daftar-langkah p{color:var(--teks-lembut);font-size:.93rem}
+  .kartu-form{
+    background:var(--krem-2);border:1px solid var(--garis);border-radius:26px;
+    padding:32px 30px;box-shadow:var(--bayang);position:relative;overflow:hidden;
+  }
+  .kartu-form::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,var(--cokelat-600),var(--karamel),var(--karamel-terang))}
+  .kartu-form h3{font-size:1.45rem;margin-bottom:6px}
+  .kartu-form .sub{color:var(--teks-lembut);font-size:.93rem;margin-bottom:24px}
+  .baris-form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:.86rem;font-weight:700;color:var(--cokelat-700);margin-bottom:7px}
+  .field label .wajib{color:var(--merah)}
+  .field input,.field select,.field textarea{
+    width:100%;font-family:var(--font-isi);font-size:.96rem;color:var(--teks);
+    background:#fffdf7;border:1.5px solid rgba(111,78,55,.28);border-radius:13px;
+    padding:12px 14px;transition:transform .25s ease,opacity .25s ease;
+  }
+  .field textarea{resize:vertical;min-height:82px}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--karamel);transform:translateY(-1px)}
+  .field.salah input,.field.salah select,.field.salah textarea{border-color:var(--merah)}
+  .pesan-salah{display:none;color:var(--merah);font-size:.82rem;margin-top:6px;font-weight:600}
+  .field.salah .pesan-salah{display:block}
+  .form-aksi{margin-top:6px;display:grid;gap:12px}
+  .form-aksi .tombol{width:100%;padding:14px 18px;font-size:.95rem}
+  .form-keterangan{font-size:.83rem;color:var(--teks-lembut);text-align:center}
+  .form-sukses{
+    display:none;background:#e8f7ee;border:1px solid #a9dfc0;color:#145c31;
+    border-radius:13px;padding:13px 16px;font-size:.9rem;font-weight:600;
+  }
+  .form-sukses.tampil{display:block}
+
+  /* ---------- Tentang ---------- */
+  .kisi-tentang{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+  .tentang-visual{
+    border-radius:30px;min-height:400px;position:relative;overflow:hidden;box-shadow:var(--bayang);
+    background:
+      radial-gradient(380px 260px at 15% 0%,rgba(230,195,145,.8),transparent 60%),
+      linear-gradient(155deg,#8a6242,#4a2e18 70%);
+    display:grid;place-items:center;padding:36px;
+  }
+  .tentang-visual::after{content:"";position:absolute;inset:14px;border:1px solid rgba(255,240,214,.4);border-radius:22px;pointer-events:none}
+  .tentang-visual blockquote{
+    position:relative;z-index:1;text-align:center;color:#fff3dd;
+    font-family:var(--font-judul);font-style:italic;font-size:clamp(1.4rem,3.4vw,1.9rem);line-height:1.45;max-width:380px;
+  }
+  .tentang-visual blockquote small{display:block;margin-top:16px;font-family:var(--font-isi);font-style:normal;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--karamel-terang);font-weight:800}
+  .tentang-teks p{color:var(--teks-lembut);margin-bottom:16px}
+  .tentang-teks p strong{color:var(--cokelat-700)}
+  .chip-baris{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+  .chip{
+    font-size:.83rem;font-weight:700;color:var(--cokelat-700);background:rgba(255,250,240,.85);
+    border:1px solid var(--garis);padding:7px 14px;border-radius:999px;
+    transition:transform .3s cubic-bezier(.34,1.56,.64,1);
+  }
+  .chip:hover{transform:translateY(-3px) scale(1.05)}
+
+  /* ---------- Lokasi & jam ---------- */
+  .kisi-lokasi{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .kartu-lokasi{
+    background:rgba(255,250,240,.88);border:1px solid var(--garis);border-radius:24px;
+    padding:30px 28px;box-shadow:var(--bayang-lembut);
+    transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .8s ease;
+  }
+  .kartu-lokasi:hover{transform:translateY(-8px) scale(1.015)}
+  .kartu-lokasi h3{font-size:1.3rem;margin-bottom:10px;display:flex;align-items:center;gap:11px}
+  .kartu-lokasi p{color:var(--teks-lembut);font-size:.95rem}
+  .tanda-placeholder{
+    display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+    color:#8a5a12;background:#fbeecd;border:1px dashed #d9a83f;padding:4px 10px;border-radius:999px;margin-bottom:14px;
+  }
+  .tabel-jam{width:100%;border-collapse:collapse;margin-top:6px;font-size:.95rem}
+  .tabel-jam td{padding:9px 0;border-bottom:1px solid var(--garis);color:var(--teks-lembut)}
+  .tabel-jam td:last-child{text-align:right;font-weight:700;color:var(--cokelat-700)}
+  .tabel-jam tr:last-child td{border-bottom:none}
+  .kartu-lokasi .tombol{margin-top:20px}
+
+  /* ---------- Ajakan penutup ---------- */
+  .ajakan{
+    border-radius:32px;text-align:center;padding:64px 28px;position:relative;overflow:hidden;
+    background:
+      radial-gradient(520px 300px at 50% -10%,rgba(230,195,145,.55),transparent 65%),
+      linear-gradient(155deg,var(--cokelat-700),var(--cokelat-900));
+    box-shadow:var(--bayang);
+  }
+  .ajakan h2{color:#fff3dd}
+  .ajakan h2 em{color:var(--karamel-terang)}
+  .ajakan p{color:#e8d5b8;max-width:520px;margin:0 auto 28px}
+  .ajakan .label-bagian{color:var(--karamel-terang)}
+  .ajakan .label-bagian::before,.ajakan .label-bagian::after{background:var(--karamel-terang)}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--cokelat-900);color:#d9c3a3;padding:52px 0 34px;margin-top:20px}
+  .footer-kisi{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;margin-bottom:36px}
+  footer .logo-teks strong{color:#fff3dd}
+  footer .logo-teks small{color:var(--karamel)}
+  footer p{font-size:.92rem;color:#bfa27e;margin-top:14px;max-width:340px}
+  footer h4{font-family:var(--font-judul);color:#fff3dd;font-size:1.05rem;margin-bottom:14px}
+  footer ul{list-style:none;display:grid;gap:9px}
+  footer ul a{color:#d9c3a3;text-decoration:none;font-size:.92rem;display:inline-block;transition:transform .25s ease,opacity .25s ease}
+  footer ul a:hover{transform:translateX(5px);opacity:.85}
+  .footer-bawah{
+    border-top:1px solid rgba(230,195,145,.2);padding-top:22px;
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;font-size:.85rem;color:#a98a64;
+  }
+  .footer-bawah strong{color:#e6c391}
+
+  /* ---------- Tombol WhatsApp melayang ---------- */
+  .wa-melayang{
+    position:fixed;right:20px;bottom:20px;z-index:115;
+    width:58px;height:58px;border-radius:50%;display:grid;place-items:center;
+    background:linear-gradient(145deg,#2bd465,var(--hijau-wa));color:#fff;text-decoration:none;
+    box-shadow:0 14px 30px rgba(31,170,85,.42);
+    transition:transform .3s cubic-bezier(.34,1.56,.64,1);
+    animation:waDenyut 2.6s ease-in-out infinite;
+  }
+  .wa-melayang:hover{transform:translateY(-4px) scale(1.1) rotate(6deg)}
+  .wa-melayang:active{transform:scale(.93)}
+  @keyframes waDenyut{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+  .wa-melayang .label-wa{
+    position:absolute;right:70px;top:50%;transform:translateY(-50%) translateX(8px);
+    background:var(--cokelat-800);color:#fff3dd;font-size:.82rem;font-weight:700;
+    padding:8px 14px;border-radius:999px;white-space:nowrap;opacity:0;pointer-events:none;
+    transition:opacity .3s ease,transform .3s ease;
+  }
+  .wa-melayang:hover .label-wa{opacity:1;transform:translateY(-50%) translateX(0)}
+
+  /* ---------- Responsif (mobile-first penyesuaian) ---------- */
+  @media (max-width:920px){
+    .hero-kisi,.kisi-pesan,.kisi-tentang{grid-template-columns:1fr;gap:42px}
+    .kisi-menu{grid-template-columns:repeat(2,1fr)}
+    .kisi-unggulan{grid-template-columns:1fr}
+    .footer-kisi{grid-template-columns:1fr 1fr}
+    .hero{padding-top:128px}
+    .hero-visual{max-width:480px;width:100%;margin:0 auto}
+  }
+  @media (max-width:640px){
+    section{padding:64px 0}
+    .menu-nav a:not(.tombol-nav){display:none}
+    .menu-nav .tombol-nav{display:inline-flex}
+    .kisi-menu,.kisi-lokasi,.baris-form{grid-template-columns:1fr}
+    .footer-kisi{grid-template-columns:1fr}
+    .lencana-a{left:8px}.lencana-b{right:8px}
+    .kartu-form{padding:28px 20px}
+    .hero-aksi .tombol{flex:1}
+    .wa-melayang{right:16px;bottom:16px;width:54px;height:54px}
+    .strip{transform:rotate(-1deg) scale(1.04)}
+  }
+
+  /* ---------- Hormati prefers-reduced-motion ---------- */
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .js .reveal{opacity:1;transform:none}
+    .strip-rel{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="progres-scroll" id="progresScroll" aria-hidden="true"></div>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar" id="navbar">
+  <div class="navbar-dalam">
+    <a class="logo" href="#beranda" aria-label="Berdua Coffe — ke beranda">
+      <span class="logo-ikon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f3e2c6" stroke-width="1.8" stroke-linecap="round">
+          <path d="M4 10h13v5a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5v-5z"/>
+          <path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/>
+          <path d="M8 3.5c0 1.2-1 1.6-1 2.8M12 3.5c0 1.2-1 1.6-1 2.8"/>
+        </svg>
+      </span>
+      <span class="logo-teks">
+        <strong>Berdua Coffe</strong>
+        <small>Lombok</small>
+      </span>
+    </a>
+    <nav class="menu-nav" aria-label="Navigasi utama">
+      <a href="#beranda">Beranda</a>
+      <a href="#menu">Menu</a>
+      <a href="#tentang">Tentang</a>
+      <a href="#lokasi">Lokasi</a>
+      <a class="tombol tombol-utama tombol-nav" href="#pesan">Reservasi</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ================= BERANDA / HERO ================= -->
+  <section class="hero" id="beranda">
+    <div class="wadah hero-kisi">
+      <div>
+        <span class="lencana-contoh reveal"><span class="titik" aria-hidden="true"></span>Contoh Tampilan</span>
+        <h1 class="reveal" style="--tunda:.08s">Ngopi berdua,<br><em>cerita jadi lebih lama.</em></h1>
+        <p class="tagline reveal" style="--tunda:.16s">
+          Berdua Coffe adalah kedai kopi hangat di Lombok untuk singgah sebentar,
+          ngobrol santai, atau kerja dengan tenang — ditemani kopi yang diseduh segar setiap pesanan.
+        </p>
+        <div class="hero-aksi reveal" style="--tunda:.24s">
+          <a class="tombol tombol-utama" href="#menu">Lihat Menu</a>
+          <a class="tombol tombol-garis" href="#pesan">Reservasi Meja</a>
+        </div>
+        <p class="hero-catatan reveal" style="--tunda:.32s">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#8a6242" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/>
+          </svg>
+          Lombok, Nusa Tenggara Barat — alamat lengkap menyusul.
+        </p>
+      </div>
+
+      <div class="hero-visual reveal dari-kanan" style="--tunda:.15s">
+        <div class="hero-kartu">
+          <svg class="biji" style="top:34px;right:44px" width="30" height="38" viewBox="0 0 30 38" aria-hidden="true">
+            <ellipse cx="15" cy="19" rx="13" ry="17" fill="#8a6242"/>
+            <path d="M15 3c-5 8 5 12 0 20-3 5-1 9 0 12" stroke="#4a2e18" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          </svg>
+          <svg class="biji" style="bottom:52px;left:36px;animation-delay:1.2s" width="22" height="28" viewBox="0 0 30 38" aria-hidden="true">
+            <ellipse cx="15" cy="19" rx="13" ry="17" fill="#6f4e37"/>
+            <path d="M15 3c-5 8 5 12 0 20-3 5-1 9 0 12" stroke="#33200f" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          </svg>
+
+          <!-- Ilustrasi cangkir kopi (SVG inline, tanpa foto eksternal) -->
+          <svg class="hero-cangkir" id="heroCangkir" viewBox="0 0 320 300" role="img" aria-label="Ilustrasi secangkir kopi hangat">
+            <defs>
+              <linearGradient id="gradCangkir" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fff6e6"/><stop offset="1" stop-color="#e8cf9f"/>
+              </linearGradient>
+              <radialGradient id="gradKopi" cx=".5" cy=".45" r=".65">
+                <stop offset="0" stop-color="#a9744f"/><stop offset=".7" stop-color="#5a3a20"/><stop offset="1" stop-color="#3c2512"/>
+              </radialGradient>
+            </defs>
+            <g stroke="#e6c391" stroke-width="7" stroke-linecap="round" fill="none">
+              <path class="uap" d="M118 78c-9-16 9-22 0-40"/>
+              <path class="uap u2" d="M160 72c-9-16 9-22 0-40"/>
+              <path class="uap u3" d="M202 78c-9-16 9-22 0-40"/>
+            </g>
+            <ellipse cx="160" cy="262" rx="112" ry="17" fill="#1d0f04" opacity=".45"/>
+            <ellipse cx="160" cy="252" rx="104" ry="15" fill="#c89b6d"/>
+            <ellipse cx="160" cy="248" rx="104" ry="15" fill="#e6c391"/>
+            <path d="M62 118h196l-14 96a30 30 0 0 1-30 26H106a30 30 0 0 1-30-26L62 118z" fill="url(#gradCangkir)"/>
+            <path d="M258 132h16a34 34 0 0 1 0 68h-24" fill="none" stroke="#e8cf9f" stroke-width="15"/>
+            <ellipse cx="160" cy="118" rx="98" ry="20" fill="#fffaf0"/>
+            <ellipse cx="160" cy="118" rx="86" ry="16" fill="url(#gradKopi)"/>
+            <path d="M160 104c10 8 10 18 0 28-10-10-10-20 0-28z" fill="#e6c391" opacity=".9"/>
+            <circle cx="160" cy="118" r="4.5" fill="#fff3dd"/>
+            <path d="M84 150c4 30 10 52 20 72" stroke="#c89b6d" stroke-width="7" stroke-linecap="round" fill="none" opacity=".55"/>
+          </svg>
+        </div>
+        <div class="hero-lencana-melayang lencana-a">Diseduh segar<small>setiap ada pesanan masuk</small></div>
+        <div class="hero-lencana-melayang lencana-b">Reservasi via WhatsApp<small>tinggal isi form di bawah</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Strip berjalan -->
+  <div class="strip" aria-hidden="true">
+    <div class="strip-rel">
+      <span>Kopi Susu ✦ Espresso ✦ Americano ✦ Matcha ✦ Camilan ✦ Reservasi Meja ✦ Lombok ✦</span>
+      <span>Kopi Susu ✦ Espresso ✦ Americano ✦ Matcha ✦ Camilan ✦ Reservasi Meja ✦ Lombok ✦</span>
+    </div>
+  </div>
+
+  <!-- ================= KEUNGGULAN ================= -->
+  <section aria-label="Keunggulan Berdua Coffe">
+    <div class="wadah">
+      <div class="kepala-bagian tengah reveal">
+        <span class="label-bagian">Kenapa Singgah</span>
+        <h2>Sederhana, hangat, <em>dan apa adanya</em></h2>
+        <p class="pengantar">Tiga hal yang kami jaga di setiap cangkir yang keluar dari meja seduh.</p>
+      </div>
+      <div class="kisi-unggulan">
+        <article class="kartu-unggulan reveal" style="--tunda:0s">
+          <div class="ikon-bulat" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <ellipse cx="12" cy="12" rx="7" ry="9.5"/><path d="M12 3c-3 4.5 3 6.5 0 11-2 3-.6 5.5 0 7"/>
+            </svg>
+          </div>
+          <h3>Biji pilihan</h3>
+          <p>Biji kopi dipilih dan digiling saat dipesan, supaya aroma dan rasanya tetap penuh.</p>
+        </article>
+        <article class="kartu-unggulan reveal" style="--tunda:.12s">
+          <div class="ikon-bulat" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M4 10h13v5a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5v-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/>
+              <path d="M8 3.5c0 1.2-1 1.6-1 2.8M12 3.5c0 1.2-1 1.6-1 2.8"/>
+            </svg>
+          </div>
+          <h3>Diseduh segar</h3>
+          <p>Tidak ada kopi yang menunggu lama. Setiap gelas dibuat setelah pesananmu masuk.</p>
+        </article>
+        <article class="kartu-unggulan reveal" style="--tunda:.24s">
+          <div class="ikon-bulat" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2 0 3.9 1.1 5 2.8 1.1-1.7 3-2.8 5-2.8 3.4 0 5.6 3.4 4.3 6.8C19.5 15.9 12 20.5 12 20.5z"/>
+            </svg>
+          </div>
+          <h3>Ruang untuk berdua</h3>
+          <p>Meja kecil yang nyaman untuk ngobrol berdua, keluarga, atau sekadar rehat dari jalan.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MENU ================= -->
+  <section class="bagian-menu" id="menu">
+    <div class="wadah">
+      <div class="kepala-bagian tengah reveal">
+        <span class="label-bagian">Menu</span>
+        <h2>Pilihan <em>favorit</em> di meja seduh</h2>
+        <p class="pengantar">Menu contoh — nama dan isi menu bisa diganti sesuai menu asli kedai. Harga tidak ditampilkan pada contoh ini.</p>
+      </div>
+
+      <div class="kisi-menu">
+        <article class="kartu-menu reveal" style="--tunda:0s">
+          <div class="menu-visual visual-kopi-susu" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><path d="M38 22h44l-5 76a8 8 0 0 1-8 7H51a8 8 0 0 1-8-7L38 22z" fill="#fff6e6" opacity=".92"/><path d="M41 52h38l-3 46a6 6 0 0 1-6 5H50a6 6 0 0 1-6-5l-3-46z" fill="#8a5a34"/><path d="M40 36h40l-1 16H41L40 36z" fill="#f3e2c6"/><rect x="66" y="8" width="6" height="42" rx="3" transform="rotate(14 69 29)" fill="#e6c391"/></svg>
+          </div>
+          <div class="menu-isi">
+            <h3>Kopi Susu</h3>
+            <p>Espresso bertemu susu segar dan gula aren — manisnya pas, kopinya tetap terasa.</p>
+            <span class="menu-label">Paling dicari</span>
+          </div>
+        </article>
+
+        <article class="kartu-menu reveal" style="--tunda:.1s">
+          <div class="menu-visual visual-espresso" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><ellipse cx="60" cy="98" rx="36" ry="7" fill="#e6c391"/><path d="M30 48h60l-6 38a14 14 0 0 1-14 12H50a14 14 0 0 1-14-12L30 48z" fill="#fff6e6"/><path d="M90 54h6a12 12 0 0 1 0 24h-9" fill="none" stroke="#fff6e6" stroke-width="7"/><ellipse cx="60" cy="48" rx="30" ry="7" fill="#5a3a20"/><path d="M50 34c-4-7 4-9 0-16M66 34c-4-7 4-9 0-16" stroke="#e6c391" stroke-width="4" stroke-linecap="round" fill="none"/></svg>
+          </div>
+          <div class="menu-isi">
+            <h3>Espresso</h3>
+            <p>Satu shot pekat dengan crema keemasan, untuk yang suka rasa kopi apa adanya.</p>
+            <span class="menu-label">Klasik</span>
+          </div>
+        </article>
+
+        <article class="kartu-menu reveal" style="--tunda:.2s">
+          <div class="menu-visual visual-americano" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><path d="M36 20h48l-5 80a8 8 0 0 1-8 7H49a8 8 0 0 1-8-7L36 20z" fill="#fff6e6" opacity=".92"/><path d="M39 42h42l-4 58a6 6 0 0 1-6 5H49a6 6 0 0 1-6-5l-4-58z" fill="#3c2512"/><rect x="48" y="52" width="17" height="17" rx="4" transform="rotate(-12 56 60)" fill="#fffaf0" opacity=".85"/><rect x="62" y="74" width="15" height="15" rx="4" transform="rotate(16 69 81)" fill="#fffaf0" opacity=".7"/></svg>
+          </div>
+          <div class="menu-isi">
+            <h3>Americano</h3>
+            <p>Espresso diencerkan air — ringan, bersih, dan menyegarkan, panas atau dingin.</p>
+            <span class="menu-label">Ringan</span>
+          </div>
+        </article>
+
+        <article class="kartu-menu reveal" style="--tunda:0s">
+          <div class="menu-visual visual-matcha" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><path d="M38 22h44l-5 76a8 8 0 0 1-8 7H51a8 8 0 0 1-8-7L38 22z" fill="#fff6e6" opacity=".92"/><path d="M41 50h38l-3 48a6 6 0 0 1-6 5H50a6 6 0 0 1-6-5l-3-48z" fill="#6d8f4e"/><path d="M40 36h40l-1 14H41L40 36z" fill="#f7efe1"/><path d="M60 26c7-8 17-9 22-8-1 6-5 15-14 17-4 1-8-2-8-9z" fill="#48632f"/></svg>
+          </div>
+          <div class="menu-isi">
+            <h3>Matcha</h3>
+            <p>Matcha lembut dipadukan susu — pilihan non-kopi yang tetap menenangkan.</p>
+            <span class="menu-label">Non-kopi</span>
+          </div>
+        </article>
+
+        <article class="kartu-menu reveal" style="--tunda:.1s">
+          <div class="menu-visual visual-camilan" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><ellipse cx="60" cy="92" rx="42" ry="10" fill="#fff6e6"/><path d="M28 78c4-22 20-34 32-34s28 12 32 34c-10 6-22 9-32 9s-22-3-32-9z" fill="#b97e3f"/><path d="M42 58c5 8 5 16 0 24M60 50c5 10 5 22 0 32M78 58c-5 8-5 16 0 24" stroke="#8a5a24" stroke-width="4" stroke-linecap="round" fill="none"/></svg>
+          </div>
+          <div class="menu-isi">
+            <h3>Camilan</h3>
+            <p>Teman ngopi yang berganti mengikuti dapur hari itu — tanyakan pilihan hari ini.</p>
+            <span class="menu-label">Teman ngopi</span>
+          </div>
+        </article>
+
+        <article class="kartu-menu reveal" style="--tunda:.2s">
+          <div class="menu-visual visual-paket" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><path d="M22 52h42l-4 34a10 10 0 0 1-10 9H36a10 10 0 0 1-10-9L22 52z" fill="#fff6e6"/><ellipse cx="43" cy="52" rx="21" ry="6" fill="#5a3a20"/><path d="M64 52h42l-4 34a10 10 0 0 1-10 9H78a10 10 0 0 1-10-9L64 52z" fill="#f3e2c6"/><ellipse cx="85" cy="52" rx="21" ry="6" fill="#8a5a34"/><path d="M64 30c-6-6-16-3-16 5 0 7 9 11 16 16 7-5 16-9 16-16 0-8-10-11-16-5z" fill="#a63d2a"/></svg>
+          </div>
+          <div class="menu-isi">
+            <h3>Berdua Saja</h3>
+            <p>Dua gelas untuk dua orang — ajak pasangan, sahabat, atau rekan kerjamu singgah.</p>
+            <span class="menu-label">Untuk berdua</span>
+          </div>
+        </article>
+      </div>
+
+      <p class="catatan-menu reveal">
+        Ini <strong>menu contoh</strong> untuk keperluan tampilan. Nama menu, deskripsi, dan foto
+        akan diganti dengan menu asli Berdua Coffe sebelum website resmi diterbitkan.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= PESAN / RESERVASI ================= -->
+  <section id="pesan">
+    <div class="wadah kisi-pesan">
+      <div class="reveal dari-kiri">
+        <span class="label-bagian">Pesan &amp; Reservasi</span>
+        <h2>Amankan mejamu <em>sebelum datang</em></h2>
+        <p class="pengantar">
+          Isi form singkat ini, lalu pesananmu terkirim rapi ke WhatsApp kedai.
+          Tidak perlu daftar akun, tidak perlu aplikasi tambahan.
+        </p>
+        <ol class="daftar-langkah">
+          <li>
+            <span class="nomor-langkah" aria-hidden="true">1</span>
+            <div><strong>Isi form</strong><p>Nama, jumlah orang, menu pilihan, tanggal, dan jam kedatangan.</p></div>
+          </li>
+          <li>
+            <span class="nomor-langkah" aria-hidden="true">2</span>
+            <div><strong>Kirim ke WhatsApp</strong><p>Tombol di bawah membuka WhatsApp dengan pesan yang sudah terisi otomatis.</p></div>
+          </li>
+          <li>
+            <span class="nomor-langkah" aria-hidden="true">3</span>
+            <div><strong>Tunggu konfirmasi</strong><p>Kedai membalas untuk memastikan meja dan pesananmu siap.</p></div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="kartu-form reveal dari-kanan" style="--tunda:.12s">
+        <h3>Form Reservasi Meja</h3>
+        <p class="sub">Kolom bertanda <span style="color:var(--merah);font-weight:800">*</span> wajib diisi.</p>
+        <form id="formReservasi" novalidate>
+          <div class="field" data-field="nama">
+            <label for="inputNama">Nama <span class="wajib">*</span></label>
+            <input id="inputNama" name="nama" type="text" autocomplete="name" placeholder="Contoh: Sari">
+            <p class="pesan-salah">Nama wajib diisi.</p>
+          </div>
+
+          <div class="baris-form">
+            <div class="field" data-field="jumlah">
+              <label for="inputJumlah">Jumlah orang <span class="wajib">*</span></label>
+              <input id="inputJumlah" name="jumlah" type="number" min="1" max="50" inputmode="numeric" placeholder="2">
+              <p class="pesan-salah">Isi jumlah orang (minimal 1).</p>
+            </div>
+            <div class="field" data-field="menu">
+              <label for="inputMenu">Menu pilihan <span class="wajib">*</span></label>
+              <select id="inputMenu" name="menu">
+                <option value="">— Pilih menu —</option>
+                <option value="Kopi Susu">Kopi Susu</option>
+                <option value="Espresso">Espresso</option>
+                <option value="Americano">Americano</option>
+                <option value="Matcha">Matcha</option>
+                <option value="Camilan">Camilan</option>
+                <option value="Berdua Saja">Berdua Saja</option>
+                <option value="Belum tahu, minta rekomendasi">Belum tahu, minta rekomendasi</option>
+              </select>
+              <p class="pesan-salah">Pilih salah satu menu.</p>
+            </div>
+          </div>
+
+          <div class="baris-form">
+            <div class="field" data-field="tanggal">
+              <label for="inputTanggal">Tanggal <span class="wajib">*</span></label>
+              <input id="inputTanggal" name="tanggal" type="date">
+              <p class="pesan-salah">Tanggal wajib dipilih.</p>
+            </div>
+            <div class="field" data-field="jam">
+              <label for="inputJam">Jam <span class="wajib">*</span></label>
+              <input id="inputJam" name="jam" type="time">
+              <p class="pesan-salah">Jam wajib dipilih.</p>
+            </div>
+          </div>
+
+          <div class="field" data-field="wa">
+            <label for="inputWa">Nomor WhatsApp kamu <span class="wajib">*</span></label>
+            <input id="inputWa" name="wa" type="tel" autocomplete="tel" inputmode="tel" placeholder="Contoh: 0812xxxxxxxx">
+            <p class="pesan-salah">Isi nomor WhatsApp yang bisa dihubungi.</p>
+          </div>
+
+          <div class="field" data-field="catatan">
+            <label for="inputCatatan">Catatan <span style="font-weight:500;color:var(--teks-lembut)">(boleh kosong)</span></label>
+            <textarea id="inputCatatan" name="catatan" placeholder="Contoh: meja dekat jendela, kopi susu less sugar…"></textarea>
+          </div>
+
+          <div class="form-aksi">
+            <div class="form-sukses" id="formSukses" role="status">
+              Siap! WhatsApp dibuka dengan pesan reservasi yang sudah terisi — tinggal tekan kirim di sana.
+            </div>
+            <button class="tombol tombol-wa" type="submit">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>
+              Kirim Reservasi via WhatsApp
+            </button>
+            <p class="form-keterangan">Pada contoh tampilan ini, nomor tujuan WhatsApp masih placeholder dan akan diganti nomor resmi kedai.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TENTANG ================= -->
+  <section id="tentang">
+    <div class="wadah kisi-tentang">
+      <div class="tentang-visual reveal dari-kiri">
+        <blockquote>
+          “Kopi paling enak adalah kopi yang diminum berdua, tanpa buru-buru.”
+          <small>— Berdua Coffe, Lombok</small>
+        </blockquote>
+      </div>
+      <div class="tentang-teks reveal dari-kanan" style="--tunda:.12s">
+        <span class="label-bagian">Tentang Kami</span>
+        <h2>Lahir dari kebiasaan <em>ngopi berdua</em></h2>
+        <p>
+          <strong>Berdua Coffe</strong> berawal dari kebiasaan sederhana: dua orang, dua gelas,
+          dan obrolan yang tidak pernah cukup satu jam. Dari situ kami membuka kedai kecil di Lombok
+          tempat siapa pun bisa singgah dan merasa seperti di rumah sendiri.
+        </p>
+        <p>
+          Kami menyeduh dengan cara yang jujur — biji pilihan, takaran yang dijaga,
+          dan harga yang bersahabat. Datang sendiri boleh, berdua lebih seru,
+          ramai-ramai juga kami sambut.
+        </p>
+        <p><em>Catatan: teks tentang ini adalah contoh dan akan disesuaikan dengan cerita asli kedai.</em></p>
+        <div class="chip-baris">
+          <span class="chip">☕ Diseduh segar</span>
+          <span class="chip">🌿 Sudut santai</span>
+          <span class="chip">💬 Ramah ngobrol</span>
+          <span class="chip">📍 Lombok</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LOKASI & JAM BUKA ================= -->
+  <section id="lokasi">
+    <div class="wadah">
+      <div class="kepala-bagian tengah reveal">
+        <span class="label-bagian">Lokasi &amp; Jam Buka</span>
+        <h2>Mampir, <em>kami tunggu</em></h2>
+        <p class="pengantar">Alamat dan jam buka di bawah masih placeholder contoh — akan diganti data asli kedai.</p>
+      </div>
+
+      <div class="kisi-lokasi">
+        <article class="kartu-lokasi reveal dari-kiri">
+          <span class="tanda-placeholder">Placeholder — ganti alamat asli</span>
+          <h3>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8a6242" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/>
+            </svg>
+            Alamat Kedai
+          </h3>
+          <p>
+            Jl. Contoh No. 00, Desa Contoh,<br>
+            Kecamatan Contoh, Kabupaten Contoh,<br>
+            Lombok, Nusa Tenggara Barat.
+          </p>
+          <p style="margin-top:12px">Patokan lokasi dan tautan Google Maps akan ditambahkan di sini.</p>
+          <a class="tombol tombol-garis" href="#pesan">Reservasi Dulu</a>
+        </article>
+
+        <article class="kartu-lokasi reveal dari-kanan" style="--tunda:.12s">
+          <span class="tanda-placeholder">Placeholder — ganti jam asli</span>
+          <h3>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8a6242" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>
+            </svg>
+            Jam Buka
+          </h3>
+          <table class="tabel-jam">
+            <tr><td>Senin – Jumat</td><td>08.00 – 22.00 WITA</td></tr>
+            <tr><td>Sabtu</td><td>08.00 – 23.00 WITA</td></tr>
+            <tr><td>Minggu</td><td>09.00 – 22.00 WITA</td></tr>
+          </table>
+          <p style="margin-top:12px">Jam di atas hanya contoh tampilan dan bisa berubah mengikuti jadwal kedai.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= AJAKAN PENUTUP ================= -->
+  <section aria-label="Ajakan reservasi">
+    <div class="wadah">
+      <div class="ajakan reveal membesar">
+        <span class="label-bagian">Contoh Tampilan</span>
+        <h2>Satu meja, dua gelas,<br><em>satu cerita baru.</em></h2>
+        <p>Reservasi mejamu lewat WhatsApp dan datang tanpa perlu menunggu lama.</p>
+        <a class="tombol tombol-wa" href="#pesan">Reservasi Sekarang</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wadah">
+    <div class="footer-kisi">
+      <div>
+        <a class="logo" href="#beranda" aria-label="Berdua Coffe — ke beranda">
+          <span class="logo-ikon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f3e2c6" stroke-width="1.8" stroke-linecap="round">
+              <path d="M4 10h13v5a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5v-5z"/>
+              <path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/>
+              <path d="M8 3.5c0 1.2-1 1.6-1 2.8M12 3.5c0 1.2-1 1.6-1 2.8"/>
+            </svg>
+          </span>
+          <span class="logo-teks">
+            <strong>Berdua Coffe</strong>
+            <small>Lombok</small>
+          </span>
+        </a>
+        <p>Kedai kopi hangat di Lombok untuk ngopi berdua, ngobrol santai, dan rehat sejenak.</p>
+      </div>
+      <nav aria-label="Tautan footer">
+        <h4>Jelajahi</h4>
+        <ul>
+          <li><a href="#beranda">Beranda</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#pesan">Pesan &amp; Reservasi</a></li>
+          <li><a href="#tentang">Tentang</a></li>
+          <li><a href="#lokasi">Lokasi &amp; Jam Buka</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h4>Kontak</h4>
+        <ul>
+          <li><a href="#pesan">Reservasi via WhatsApp</a></li>
+          <li><a href="#lokasi">Alamat &amp; jam buka</a></li>
+        </ul>
+        <p style="margin-top:14px">Nomor WhatsApp resmi dan alamat lengkap akan ditampilkan setelah website resmi diterbitkan.</p>
+      </div>
+    </div>
+    <div class="footer-bawah">
+      <span>© <span id="tahun">2026</span> Berdua Coffe — Contoh Tampilan, belum website resmi.</span>
+      <span>Website dibuat oleh <strong>Duha / DWDA</strong></span>
+    </div>
+  </div>
+</footer>
+
+<!-- Tombol WhatsApp melayang (href diisi JavaScript dari konstanta WA_TUJUAN) -->
+<a class="wa-melayang" id="waMelayang" href="#pesan" aria-label="Chat WhatsApp Berdua Coffe">
+  <span class="label-wa">Chat WhatsApp</span>
+  <svg width="29" height="29" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>
+</a>
+
+<script>
+"use strict";
+
+/* ============================================================
+   GANTI NOMOR WHATSAPP TUJUAN DI SINI (satu-satunya tempat).
+   Format: kode negara + nomor, tanpa "+", spasi, atau tanda "-".
+   Contoh Indonesia: 62 diikuti nomor tanpa angka 0 di depan.
+   ============================================================ */
+const WA_TUJUAN = "6281234567890";
+
+/* ---------- Logika pesan WhatsApp (murni, mudah diuji) ---------- */
+function buatPesanWA(data) {
+  const baris = [
+    "Halo Berdua Coffe, saya mau pesan / reservasi meja.",
+    "",
+    "Nama: " + data.nama,
+    "Jumlah orang: " + data.jumlah,
+    "Menu pilihan: " + data.menu,
+    "Tanggal: " + data.tanggal,
+    "Jam: " + data.jam,
+    "Nomor WA saya: " + data.wa,
+    "Catatan: " + (data.catatan ? data.catatan : "-")
+  ];
+  return baris.join("\n");
+}
+
+function buatUrlWA(data) {
+  return "https://wa.me/" + WA_TUJUAN + "?text=" + encodeURIComponent(buatPesanWA(data));
+}
+
+function validasiReservasi(data) {
+  const salah = [];
+  if (!data.nama) salah.push("nama");
+  if (!data.jumlah || Number(data.jumlah) < 1) salah.push("jumlah");
+  if (!data.menu) salah.push("menu");
+  if (!data.tanggal) salah.push("tanggal");
+  if (!data.jam) salah.push("jam");
+  const digitWa = String(data.wa || "").replace(/\D/g, "");
+  if (digitWa.length < 9) salah.push("wa");
+  return salah;
+}
+
+/* Ekspor untuk pengujian di Node (tidak berpengaruh di browser). */
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { WA_TUJUAN, buatPesanWA, buatUrlWA, validasiReservasi };
+}
+
+/* ---------- Perilaku halaman (hanya di browser) ---------- */
+if (typeof document !== "undefined") {
+  const kurangiGerak = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Tombol WhatsApp melayang memakai konstanta yang sama */
+  const waMelayang = document.getElementById("waMelayang");
+  if (waMelayang) {
+    waMelayang.href = "https://wa.me/" + WA_TUJUAN + "?text=" +
+      encodeURIComponent("Halo Berdua Coffe, saya mau tanya-tanya dulu.");
+    waMelayang.target = "_blank";
+    waMelayang.rel = "noopener";
+  }
+
+  /* Tahun footer otomatis */
+  const tahunEl = document.getElementById("tahun");
+  if (tahunEl) tahunEl.textContent = String(new Date().getFullYear());
+
+  /* Animasi muncul bertahap saat scroll */
+  const elemenReveal = document.querySelectorAll(".reveal");
+  /* Animasi dua arah berulang: elemen keluar layar direset, masuk
+     lagi dari bawah ATAU atas animasinya jalan lagi. Hysteresis:
+     masuk pada rasio >= 0,14 (atau potongan terlihat cukup tinggi
+     untuk elemen jangkung), reset hanya setelah benar-benar keluar
+     24px dari viewport agar tidak berkedip di tepi. Observer tidak
+     pernah unobserve. */
+  function resetReveal(el, dariAtas) {
+    if (el._revealTimer) { clearTimeout(el._revealTimer); el._revealTimer = null; }
+    el.classList.toggle("dari-atas", dariAtas);
+    el.classList.add("resetting");
+    el.classList.remove("tampil", "selesai");
+    void el.offsetWidth; /* paksa keadaan awal tanpa transisi */
+    el.classList.remove("resetting");
+  }
+  if (kurangiGerak || !("IntersectionObserver" in window)) {
+    elemenReveal.forEach(function (el) {
+      el.classList.remove("reveal", "dari-kiri", "dari-kanan", "membesar");
+    });
+  } else {
+    const pengamat = new IntersectionObserver(function (entri) {
+      entri.forEach(function (e) {
+        const el = e.target;
+        const rect = e.boundingClientRect;
+        const terlihat = e.intersectionRect ? e.intersectionRect.height : 0;
+        const cukupTerlihat = e.intersectionRatio >= 0.14 ||
+          terlihat >= Math.min(160, window.innerHeight * 0.35);
+        if (cukupTerlihat && !el.classList.contains("tampil")) {
+          el.classList.add("tampil");
+          const tunda = parseFloat(getComputedStyle(el).getPropertyValue("--tunda")) || 0;
+          el._revealTimer = window.setTimeout(function () {
+            el.classList.add("selesai"); /* hover tanpa jeda stagger */
+          }, 850 + tunda * 1000);
+        } else if (el.classList.contains("tampil") &&
+            (rect.bottom <= -24 || rect.top >= window.innerHeight + 24)) {
+          resetReveal(el, rect.bottom <= -24);
+        }
+      });
+    }, { threshold: [0, 0.14], rootMargin: "24px 0px 24px 0px" });
+    elemenReveal.forEach(function (el) { pengamat.observe(el); });
+  }
+
+  /* Navbar menyusut + progres scroll + parallax ringan hero */
+  const navbar = document.getElementById("navbar");
+  const progres = document.getElementById("progresScroll");
+  const heroCangkir = document.getElementById("heroCangkir");
+  let menungguFrame = false;
+
+  function saatScroll() {
+    const y = window.scrollY || 0;
+    if (navbar) navbar.classList.toggle("menyusut", y > 40);
+    if (progres) {
+      const tinggi = document.documentElement.scrollHeight - window.innerHeight;
+      const rasio = tinggi > 0 ? Math.min(y / tinggi, 1) : 0;
+      progres.style.transform = "scaleX(" + rasio + ")";
+    }
+    if (heroCangkir && !kurangiGerak && y < window.innerHeight) {
+      heroCangkir.style.transform = "translateY(" + (y * 0.09) + "px)";
+    }
+    menungguFrame = false;
+  }
+  window.addEventListener("scroll", function () {
+    if (!menungguFrame) {
+      menungguFrame = true;
+      window.requestAnimationFrame(saatScroll);
+    }
+  }, { passive: true });
+  saatScroll();
+
+  /* Tandai tautan nav aktif mengikuti bagian yang terlihat */
+  const tautanNav = document.querySelectorAll(".menu-nav a[href^='#']");
+  if ("IntersectionObserver" in window && tautanNav.length) {
+    const petaTautan = {};
+    tautanNav.forEach(function (a) { petaTautan[a.getAttribute("href").slice(1)] = a; });
+    const pengamatBagian = new IntersectionObserver(function (entri) {
+      entri.forEach(function (e) {
+        if (e.isIntersecting && petaTautan[e.target.id]) {
+          tautanNav.forEach(function (a) { a.classList.remove("aktif"); });
+          petaTautan[e.target.id].classList.add("aktif");
+        }
+      });
+    }, { rootMargin: "-38% 0px -55% 0px" });
+    ["beranda", "menu", "pesan", "tentang", "lokasi"].forEach(function (id) {
+      const bagian = document.getElementById(id);
+      if (bagian) pengamatBagian.observe(bagian);
+    });
+  }
+
+  /* Form reservasi -> WhatsApp */
+  const form = document.getElementById("formReservasi");
+  if (form) {
+    const inputTanggal = document.getElementById("inputTanggal");
+    if (inputTanggal) {
+      const hariIni = new Date();
+      const iso = hariIni.getFullYear() + "-" +
+        String(hariIni.getMonth() + 1).padStart(2, "0") + "-" +
+        String(hariIni.getDate()).padStart(2, "0");
+      inputTanggal.min = iso;
+    }
+
+    /* Hapus tanda salah begitu kolom diperbaiki */
+    form.querySelectorAll("input, select, textarea").forEach(function (kolom) {
+      kolom.addEventListener("input", function () {
+        const wadah = kolom.closest(".field");
+        if (wadah) wadah.classList.remove("salah");
+      });
+      kolom.addEventListener("change", function () {
+        const wadah = kolom.closest(".field");
+        if (wadah) wadah.classList.remove("salah");
+      });
+    });
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const data = {
+        nama: document.getElementById("inputNama").value.trim(),
+        jumlah: document.getElementById("inputJumlah").value.trim(),
+        menu: document.getElementById("inputMenu").value.trim(),
+        tanggal: document.getElementById("inputTanggal").value.trim(),
+        jam: document.getElementById("inputJam").value.trim(),
+        wa: document.getElementById("inputWa").value.trim(),
+        catatan: document.getElementById("inputCatatan").value.trim()
+      };
+
+      const salah = validasiReservasi(data);
+      form.querySelectorAll(".field").forEach(function (wadah) {
+        wadah.classList.toggle("salah", salah.indexOf(wadah.dataset.field) !== -1);
+      });
+
+      if (salah.length) {
+        const pertama = form.querySelector('.field[data-field="' + salah[0] + '"] input, ' +
+          '.field[data-field="' + salah[0] + '"] select');
+        if (pertama) pertama.focus();
+        return;
+      }
+
+      const sukses = document.getElementById("formSukses");
+      if (sukses) sukses.classList.add("tampil");
+      window.open(buatUrlWA(data), "_blank", "noopener");
+    });
+  }
+}
+</script>
+</body>
+</html>
